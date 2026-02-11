@@ -5,237 +5,525 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FABA Sync</title>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --bg-warm: #FFF8F0;
+      --bg-cream: #FEF3E2;
+      --surface: #FFFFFF;
+      --surface-hover: #FFFAF5;
+      --coral: #FF6B6B;
+      --coral-soft: #FFE0E0;
+      --teal: #4ECDC4;
+      --teal-soft: #D4F5F2;
+      --sunshine: #FFE66D;
+      --sunshine-soft: #FFF8D6;
+      --lavender: #A78BFA;
+      --lavender-soft: #EDE9FE;
+      --sky: #60A5FA;
+      --sky-soft: #DBEAFE;
+      --text-primary: #2D1B14;
+      --text-secondary: #8B7355;
+      --text-muted: #B8A58E;
+      --border: #F0E4D4;
+      --border-strong: #E0D0BC;
+      --shadow-sm: 0 1px 3px rgba(45,27,20,0.06);
+      --shadow-md: 0 4px 16px rgba(45,27,20,0.08);
+      --shadow-lg: 0 8px 32px rgba(45,27,20,0.1);
+      --shadow-card: 0 2px 8px rgba(45,27,20,0.04), 0 8px 24px rgba(45,27,20,0.06);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
     }
 
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg-warm);
       min-height: 100vh;
-      color: #333;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 0%, rgba(78,205,196,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 10%, rgba(255,107,107,0.06) 0%, transparent 50%),
+        radial-gradient(ellipse 50% 60% at 50% 100%, rgba(255,230,109,0.08) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
     }
 
     .container {
-      max-width: 900px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 16px 20px 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Header ── */
+    .header-wrapper {
+      position: relative;
+      margin-bottom: 24px;
     }
 
     header {
       text-align: center;
-      padding: 30px 0;
-      color: white;
+      padding: 28px 0 20px;
     }
 
     header h1 {
-      font-size: 2.5rem;
-      margin-bottom: 10px;
+      font-family: 'Baloo 2', cursive;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--coral);
+      letter-spacing: -0.5px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
     .status-bar {
       display: flex;
       justify-content: center;
-      gap: 20px;
-      margin-top: 15px;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
     }
 
     .status-item {
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.2);
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-size: 0.9rem;
+      gap: 7px;
+      background: var(--surface);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
 
     .status-dot {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
+      flex-shrink: 0;
     }
 
-    .status-dot.connected { background: #4ade80; }
-    .status-dot.disconnected { background: #f87171; }
+    .status-dot.connected {
+      background: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-soft);
+    }
 
+    .status-dot.disconnected {
+      background: var(--coral);
+      box-shadow: 0 0 0 3px var(--coral-soft);
+    }
+
+    .logout-btn {
+      position: absolute;
+      top: 28px;
+      right: 0;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .logout-btn:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+      background: var(--coral-soft);
+    }
+
+    /* ── Cards ── */
     .card {
-      background: white;
-      border-radius: 16px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
       padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+      border: 1.5px solid var(--border);
     }
 
     .card h2 {
-      margin-bottom: 20px;
-      color: #4c1d95;
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
     }
 
+    /* ── Buttons ── */
+    button {
+      font-family: 'Nunito', sans-serif;
+      padding: 9px 18px;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary {
+      background: var(--coral);
+      color: white;
+      border-radius: 100px;
+      padding: 11px 28px;
+      box-shadow: 0 2px 8px rgba(255,107,107,0.3);
+    }
+
+    .btn-primary:hover {
+      background: #FF5252;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(255,107,107,0.35);
+    }
+
+    .btn-secondary {
+      background: var(--bg-cream);
+      color: var(--text-secondary);
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--border);
+    }
+
+    .btn-danger {
+      background: var(--coral-soft);
+      color: var(--coral);
+      border-radius: 100px;
+    }
+
+    .btn-danger:hover {
+      background: #FFCECE;
+    }
+
+    .btn-sync {
+      background: var(--teal-soft);
+      color: #2AA69E;
+      border-radius: 100px;
+    }
+
+    .btn-sync:hover {
+      background: #B8EDE8;
+    }
+
+    .btn-warning {
+      background: var(--sunshine-soft);
+      color: #C9960A;
+      border-radius: 100px;
+    }
+
+    .btn-warning:hover {
+      background: #FFEFAA;
+    }
+
+    /* ── Login ── */
     .login-form {
       display: flex;
       flex-direction: column;
-      gap: 15px;
-      max-width: 400px;
+      gap: 12px;
+      max-width: 380px;
       margin: 0 auto;
     }
 
     input {
-      padding: 12px 16px;
-      border: 2px solid #e5e7eb;
-      border-radius: 8px;
-      font-size: 1rem;
-      transition: border-color 0.2s;
+      font-family: 'Nunito', sans-serif;
+      padding: 11px 16px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: var(--bg-warm);
+      transition: all 0.2s;
+    }
+
+    input::placeholder {
+      color: var(--text-muted);
     }
 
     input:focus {
       outline: none;
-      border-color: #667eea;
+      border-color: var(--teal);
+      background: white;
+      box-shadow: 0 0 0 3px var(--teal-soft);
     }
 
-    button {
-      padding: 12px 24px;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: all 0.2s;
+    .error-msg {
+      background: var(--coral-soft);
+      color: var(--coral);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1.5px solid rgba(255,107,107,0.2);
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
-    }
-
-    .btn-secondary {
-      background: #f3f4f6;
-      color: #374151;
-    }
-
-    .btn-secondary:hover {
-      background: #e5e7eb;
-    }
-
-    .btn-danger {
-      background: #fee2e2;
-      color: #dc2626;
-    }
-
-    .btn-danger:hover {
-      background: #fecaca;
-    }
-
-    .btn-sync {
-      background: #dcfce7;
-      color: #16a34a;
-    }
-
-    .btn-sync:hover {
-      background: #bbf7d0;
-    }
-
+    /* ── Content Grid ── */
     .content-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
     }
 
     .content-item {
-      background: #f9fafb;
-      border-radius: 12px;
+      background: var(--bg-warm);
+      border-radius: var(--radius-md);
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+      border: 1.5px solid var(--border);
+      transition: all 0.2s;
+    }
+
+    .content-item:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
     }
 
     .content-item img {
-      width: 80px;
-      height: 80px;
-      border-radius: 8px;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
       object-fit: cover;
       align-self: center;
+      border: 3px solid var(--surface);
+      box-shadow: var(--shadow-md);
     }
 
     .content-item h3 {
-      font-size: 1rem;
+      font-family: 'Baloo 2', cursive;
+      font-size: 0.95rem;
+      font-weight: 700;
       text-align: center;
+      line-height: 1.2;
     }
 
     .content-item .meta {
-      font-size: 0.85rem;
-      color: #6b7280;
+      font-size: 0.75rem;
+      color: var(--text-muted);
       text-align: center;
+      font-weight: 600;
     }
 
     .content-item .actions {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       justify-content: center;
     }
 
     .content-item .actions button {
-      padding: 8px 12px;
-      font-size: 0.85rem;
+      padding: 6px 12px;
+      font-size: 0.78rem;
     }
 
     .synced-badge {
-      background: #dcfce7;
-      color: #16a34a;
-      padding: 4px 8px;
-      border-radius: 4px;
-      font-size: 0.75rem;
+      background: var(--teal-soft);
+      color: #2AA69E;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 700;
       text-align: center;
+      align-self: center;
     }
 
+    .synced-badge.partial {
+      background: var(--sunshine-soft);
+      color: #C9960A;
+    }
+
+    /* ── Mini Player ── */
+    .mini-player {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border-radius: 100px;
+      padding: 4px 10px 4px 4px;
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-play {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--coral);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      flex-shrink: 0;
+      transition: all 0.15s;
+      box-shadow: 0 2px 6px rgba(255,107,107,0.3);
+    }
+
+    .btn-play:hover {
+      transform: scale(1.1);
+      box-shadow: 0 3px 10px rgba(255,107,107,0.4);
+    }
+
+    .btn-play.playing {
+      background: var(--teal);
+      box-shadow: 0 2px 6px rgba(78,205,196,0.4);
+      animation: pulse-play 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-play {
+      0%, 100% { box-shadow: 0 2px 6px rgba(78,205,196,0.4); }
+      50% { box-shadow: 0 2px 14px rgba(78,205,196,0.6); }
+    }
+
+    .player-track-name {
+      flex: 1;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+      min-width: 0;
+    }
+
+    .btn-player-nav {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 0 3px;
+      line-height: 1;
+      font-weight: 700;
+      transition: color 0.15s;
+    }
+
+    .btn-player-nav:hover {
+      color: var(--text-primary);
+    }
+
+    /* ── FABA Device ── */
     .faba-contents {
-      margin-top: 20px;
+      margin-top: 16px;
     }
 
     .faba-contents h3 {
-      margin-bottom: 12px;
-      color: #6b7280;
-      font-size: 0.9rem;
+      margin-bottom: 10px;
+      color: var(--text-muted);
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
+      font-weight: 700;
     }
 
     .faba-folders {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .faba-folder {
-      background: #f3f4f6;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 6px;
     }
 
-    .faba-folder .track-count {
-      background: #667eea;
-      color: white;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 0.75rem;
+    .faba-folder {
+      background: var(--bg-warm);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid var(--border);
+      transition: all 0.15s;
     }
 
+    .faba-folder:hover {
+      border-color: var(--border-strong);
+    }
+
+    .faba-folder-img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faba-folder-name {
+      flex: 1;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .faba-folder .track-count {
+      background: var(--lavender-soft);
+      color: var(--lavender);
+      padding: 2px 8px;
+      border-radius: 100px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .faba-folder-delete {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1;
+      border-radius: 4px;
+      transition: all 0.15s;
+      opacity: 0;
+    }
+
+    .faba-folder:hover .faba-folder-delete {
+      opacity: 1;
+    }
+
+    .faba-folder-delete:hover {
+      color: var(--coral);
+      background: var(--coral-soft);
+    }
+
+    /* ── Progress Overlay ── */
     .progress-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.5);
+      background: rgba(45,27,20,0.35);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -243,122 +531,89 @@
     }
 
     .progress-card {
-      background: white;
+      background: var(--surface);
       padding: 32px;
-      border-radius: 16px;
+      border-radius: var(--radius-xl);
       text-align: center;
-      min-width: 380px;
-      max-width: 450px;
+      min-width: 340px;
+      max-width: 420px;
+      box-shadow: var(--shadow-lg);
+      border: 1.5px solid var(--border);
     }
 
     .progress-card h3 {
-      margin-bottom: 8px;
-      font-size: 1.1rem;
+      font-family: 'Baloo 2', cursive;
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+      font-weight: 700;
     }
 
     .progress-step {
-      font-size: 0.85rem;
-      color: #6b7280;
-      margin-bottom: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-weight: 600;
     }
 
     .progress-detail {
-      font-size: 0.8rem;
-      color: #9ca3af;
-      margin-bottom: 16px;
-      font-family: monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 500;
     }
 
     .progress-bar-container {
-      background: #e5e7eb;
-      border-radius: 8px;
+      background: var(--bg-cream);
+      border-radius: 100px;
       height: 8px;
-      margin: 16px 0;
+      margin: 14px 0;
       overflow: hidden;
+      border: 1px solid var(--border);
     }
 
     .progress-bar {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(90deg, var(--teal), var(--coral));
       height: 100%;
-      border-radius: 8px;
+      border-radius: 100px;
       transition: width 0.3s ease;
     }
 
     .progress-status {
       display: inline-block;
-      padding: 4px 12px;
-      border-radius: 12px;
-      font-size: 0.75rem;
-      font-weight: 500;
-      margin-bottom: 12px;
+      padding: 3px 12px;
+      border-radius: 100px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
     }
 
-    .progress-status.download {
-      background: #dbeafe;
-      color: #1d4ed8;
-    }
-
-    .progress-status.write {
-      background: #fef3c7;
-      color: #d97706;
-    }
-
-    .progress-status.complete {
-      background: #dcfce7;
-      color: #16a34a;
-    }
-
-    .progress-status.error {
-      background: #fee2e2;
-      color: #dc2626;
-    }
-
-    .progress-status.prepare {
-      background: #f3e8ff;
-      color: #7c3aed;
-    }
+    .progress-status.download { background: var(--sky-soft); color: var(--sky); }
+    .progress-status.write { background: var(--sunshine-soft); color: #C9960A; }
+    .progress-status.complete { background: var(--teal-soft); color: #2AA69E; }
+    .progress-status.error { background: var(--coral-soft); color: var(--coral); }
+    .progress-status.prepare { background: var(--lavender-soft); color: var(--lavender); }
 
     .spinner {
-      width: 40px;
-      height: 40px;
-      border: 4px solid #e5e7eb;
-      border-top-color: #667eea;
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--border);
+      border-top-color: var(--coral);
       border-radius: 50%;
-      animation: spin 1s linear infinite;
-      margin: 0 auto 16px;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 14px;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    .hidden {
-      display: none !important;
-    }
-
-    .error-msg {
-      background: #fee2e2;
-      color: #dc2626;
-      padding: 12px;
-      border-radius: 8px;
-      margin-bottom: 16px;
-    }
-
-    .logout-btn {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-    }
-
-    .header-wrapper {
-      position: relative;
-    }
-
-    /* QR Scanner Modal */
+    /* ── QR Modal ── */
     .qr-modal {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.7);
+      background: rgba(45,27,20,0.4);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -366,103 +621,86 @@
     }
 
     .qr-modal-content {
-      background: white;
-      border-radius: 16px;
+      background: var(--surface);
+      border-radius: var(--radius-xl);
       padding: 24px;
-      max-width: 500px;
+      max-width: 460px;
       width: 90%;
       max-height: 90vh;
       overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border: 1.5px solid var(--border);
     }
 
     .qr-modal-content h2 {
-      margin-bottom: 16px;
-      color: #4c1d95;
+      font-family: 'Baloo 2', cursive;
+      color: var(--text-primary);
     }
 
     .qr-tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 16px;
     }
 
     .qr-tab {
       flex: 1;
-      padding: 10px;
-      border: 2px solid #e5e7eb;
-      background: white;
-      border-radius: 8px;
+      padding: 9px;
+      border: 2px solid var(--border);
+      background: var(--bg-warm);
+      border-radius: 100px;
       cursor: pointer;
-      font-weight: 500;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
       transition: all 0.2s;
+      font-family: 'Nunito', sans-serif;
     }
 
     .qr-tab.active {
-      border-color: #667eea;
-      background: #f0f4ff;
-      color: #4c1d95;
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      color: #2AA69E;
     }
 
     .qr-tab:hover:not(.active) {
-      border-color: #c7d2fe;
+      border-color: var(--border-strong);
     }
 
-    #qr-reader {
-      width: 100%;
-      border-radius: 8px;
-      overflow: hidden;
-    }
+    #qr-reader { width: 100%; border-radius: var(--radius-md); overflow: hidden; }
+    #qr-reader video { border-radius: var(--radius-md); }
 
-    #qr-reader video {
-      border-radius: 8px;
-    }
-
-    .manual-input {
-      margin-top: 16px;
-    }
+    .manual-input { margin-top: 14px; }
 
     .manual-input input {
       width: 100%;
-      padding: 14px 16px;
-      border: 2px solid #e5e7eb;
-      border-radius: 8px;
-      font-size: 1.1rem;
+      padding: 13px 16px;
+      font-size: 1.05rem;
       text-transform: uppercase;
-      letter-spacing: 2px;
+      letter-spacing: 3px;
       text-align: center;
-    }
-
-    .manual-input input:focus {
-      outline: none;
-      border-color: #667eea;
+      font-weight: 700;
     }
 
     .qr-actions {
       display: flex;
-      gap: 12px;
-      margin-top: 20px;
+      gap: 10px;
+      margin-top: 18px;
     }
 
-    .qr-actions button {
-      flex: 1;
-    }
+    .qr-actions button { flex: 1; }
 
     .qr-result {
-      padding: 16px;
-      border-radius: 8px;
-      margin-top: 16px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      margin-top: 14px;
       text-align: center;
+      font-weight: 700;
+      font-size: 0.85rem;
     }
 
-    .qr-result.success {
-      background: #dcfce7;
-      color: #16a34a;
-    }
-
-    .qr-result.error {
-      background: #fee2e2;
-      color: #dc2626;
-    }
+    .qr-result.success { background: var(--teal-soft); color: #2AA69E; }
+    .qr-result.error { background: var(--coral-soft); color: var(--coral); }
 
     .add-content-btn {
       display: flex;
@@ -470,20 +708,54 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 16px;
-      margin-top: 16px;
-      border: 2px dashed #c7d2fe;
-      border-radius: 12px;
-      background: #f8faff;
-      color: #667eea;
-      font-weight: 500;
+      padding: 14px;
+      margin-top: 14px;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-warm);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.85rem;
       cursor: pointer;
       transition: all 0.2s;
+      font-family: 'Nunito', sans-serif;
     }
 
     .add-content-btn:hover {
-      border-color: #667eea;
-      background: #f0f4ff;
+      border-color: var(--teal);
+      color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    /* ── Utilities ── */
+    .hidden { display: none !important; }
+
+    /* ── Animations ── */
+    .card {
+      animation: fadeUp 0.4s ease-out both;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.05s; }
+    .card:nth-child(2) { animation-delay: 0.1s; }
+    .card:nth-child(3) { animation-delay: 0.15s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 500px) {
+      .container { padding: 12px 14px 32px; }
+      header h1 { font-size: 1.8rem; }
+      .status-bar { gap: 6px; }
+      .status-item { padding: 5px 10px; font-size: 0.72rem; }
+      .card { padding: 18px; }
+      .content-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .content-item { padding: 12px; }
+      .content-item img { width: 56px; height: 56px; }
+      .progress-card { min-width: 0; width: 90%; padding: 24px; }
+      .logout-btn { top: 30px; padding: 5px 10px; font-size: 0.72rem; }
     }
   </style>
 </head>
@@ -504,7 +776,7 @@
           </div>
         </div>
       </header>
-      <button class="btn-secondary logout-btn hidden" id="logout-btn" onclick="logout()">Esci</button>
+      <button class="logout-btn hidden" id="logout-btn" onclick="logout()">Esci</button>
     </div>
 
     <!-- Login Card -->
@@ -526,11 +798,11 @@
         <p>Caricamento...</p>
       </div>
       <button class="add-content-btn" onclick="openQrScanner()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
           <rect x="3" y="14" width="7" height="7"/><path d="M14 14h7v7"/>
         </svg>
-        Aggiungi nuovo contenuto (QR Code)
+        Aggiungi nuovo contenuto
       </button>
     </div>
 
@@ -538,7 +810,7 @@
     <div class="qr-modal hidden" id="qr-modal">
       <div class="qr-modal-content">
         <h2>Aggiungi contenuto</h2>
-        <p style="color: #6b7280; margin-bottom: 16px;">Scansiona il QR code sulla figurina o inserisci il codice manualmente.</p>
+        <p style="color: var(--text-muted); margin-bottom: 14px; font-size: 0.85rem; font-weight: 500;">Scansiona il QR code sulla figurina o inserisci il codice manualmente.</p>
 
         <div class="qr-tabs">
           <button class="qr-tab active" id="tab-camera" onclick="switchQrTab('camera')">Fotocamera</button>
@@ -568,17 +840,19 @@
     <div class="card" id="faba-card">
       <h2>FABA Device</h2>
       <div id="faba-disconnected">
-        <p>Collega il tuo FABA via USB per iniziare la sincronizzazione.</p>
+        <p style="color: var(--text-muted); font-size: 0.88rem;">Collega il tuo FABA via USB per iniziare la sincronizzazione.</p>
       </div>
       <div id="faba-connected" class="hidden">
-        <p>FABA collegato e pronto!</p>
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+          <p style="font-weight: 600; color: var(--teal); font-size: 0.88rem;">FABA collegato e pronto!</p>
+          <div style="display: flex; gap: 6px;">
+            <button class="btn-secondary" onclick="checkFabaStatus()" style="padding: 5px 12px; font-size: 0.75rem;">Aggiorna</button>
+            <button class="btn-danger" onclick="ejectFaba()" style="padding: 5px 12px; font-size: 0.75rem;">Espelli</button>
+          </div>
+        </div>
         <div class="faba-contents">
           <h3>Contenuti sul dispositivo</h3>
           <div class="faba-folders" id="faba-folders"></div>
-        </div>
-        <div style="margin-top: 20px; display: flex; gap: 10px;">
-          <button class="btn-secondary" onclick="checkFabaStatus()">Aggiorna</button>
-          <button class="btn-danger" onclick="ejectFaba()">Espelli FABA</button>
         </div>
       </div>
     </div>
@@ -601,6 +875,9 @@
   <script>
     let fabaConnected = false;
     let fabaContents = [];
+    let characterMap = {}; // folder -> { title, image }
+    let audioMap = {}; // folder -> [{ audioUrl, title, ... }]
+    let currentPlayer = null; // { audio, folder, trackIndex }
 
     // Check Faba status on load
     async function checkFabaStatus() {
@@ -620,18 +897,7 @@
           document.getElementById('faba-disconnected').classList.add('hidden');
           document.getElementById('faba-connected').classList.remove('hidden');
 
-          // Show folders
-          const foldersDiv = document.getElementById('faba-folders');
-          if (fabaContents.length === 0) {
-            foldersDiv.innerHTML = '<p style="color: #6b7280;">Nessun contenuto sul dispositivo</p>';
-          } else {
-            foldersDiv.innerHTML = fabaContents.map(f => `
-              <div class="faba-folder">
-                ${f.folder}
-                <span class="track-count">${f.trackCount} tracce</span>
-              </div>
-            `).join('');
-          }
+          renderFabaFolders();
         } else {
           dot.className = 'status-dot disconnected';
           text.textContent = 'FABA non collegato';
@@ -741,30 +1007,72 @@
           return;
         }
 
-        // Build track count map from audio data
+        // Build track count and audio map from audio data
         const trackCounts = {};
+        audioMap = {};
         if (audioData.data) {
           for (const group of audioData.data) {
-            trackCounts[group.characterDir] = group.chapters?.length || 0;
+            const dir = normalizeCharDir(group.characterDir);
+            trackCounts[dir] = group.chapters?.length || 0;
+            audioMap[dir] = group.chapters || [];
           }
         }
 
-        grid.innerHTML = charData.data.map(char => {
+        // Build character map for faba folder display
+        characterMap = {};
+        for (const char of charData.data) {
+          const dir = normalizeCharDir(char.characterDir);
+          characterMap[dir] = {
+            title: char.title || char.character || 'Senza titolo',
+            image: char.daCharacterImage || char.characterImage || ''
+          };
+        }
+        renderFabaFolders();
+
+        // Sort: owned (have audio tracks) first
+        const sortedChars = [...charData.data].sort((a, b) => {
+          const aOwned = trackCounts[normalizeCharDir(a.characterDir)] ? 1 : 0;
+          const bOwned = trackCounts[normalizeCharDir(b.characterDir)] ? 1 : 0;
+          return bOwned - aOwned;
+        });
+
+        grid.innerHTML = sortedChars.map(char => {
           const normalizedDir = normalizeCharDir(char.characterDir);
-          const isSynced = fabaContents.some(f => f.folder === normalizedDir);
+          const fabaEntry = fabaContents.find(f => f.folder === normalizedDir);
+          const isSynced = !!fabaEntry;
           const title = char.title || char.character || 'Senza titolo';
-          const trackCount = trackCounts[normalizedDir];
+          const trackCount = trackCounts[normalizedDir] || 0;
+          const deviceTracks = fabaEntry ? fabaEntry.trackCount : 0;
+          const isPartial = isSynced && trackCount > 0 && deviceTracks < trackCount;
+
+          let badgeHtml = '';
+          if (isPartial) {
+            badgeHtml = `<div class="synced-badge partial">${deviceTracks}/${trackCount} tracce sul dispositivo</div>`;
+          } else if (isSynced) {
+            badgeHtml = '<div class="synced-badge">Sul dispositivo</div>';
+          }
+
+          let syncLabel = 'Sincronizza';
+          if (isPartial) syncLabel = 'Ri-sincronizza';
+          else if (isSynced) syncLabel = 'Aggiorna';
+
           return `
             <div class="content-item">
               <img src="${char.daCharacterImage || char.characterImage || 'https://via.placeholder.com/80'}" alt="${title}">
               <h3>${title}</h3>
               <div class="meta">
-                ${normalizedDir}${trackCount ? ` · ${trackCount} tracce` : ''}
+                ${normalizedDir}${trackCount ? ` &middot; ${trackCount} tracce` : ''}
               </div>
-              ${isSynced ? '<div class="synced-badge">Sul dispositivo</div>' : ''}
+              ${badgeHtml}
+              ${trackCount > 0 ? `<div class="mini-player" id="player-${normalizedDir}">
+                <button class="btn-play" onclick="togglePlay('${normalizedDir}')">&#9654;</button>
+                <span class="player-track-name" id="player-track-${normalizedDir}">Traccia 1/${trackCount}</span>
+                <button class="btn-player-nav" onclick="prevTrack('${normalizedDir}')">&lsaquo;</button>
+                <button class="btn-player-nav" onclick="nextTrack('${normalizedDir}')">&rsaquo;</button>
+              </div>` : ''}
               <div class="actions">
-                <button class="btn-sync" onclick="syncCharacter('${char.id}', '${normalizedDir}', '${title.replace(/'/g, "\\'")}')">
-                  ${isSynced ? 'Aggiorna' : 'Sincronizza'}
+                <button class="${isPartial ? 'btn-warning' : 'btn-sync'}" onclick="syncCharacter('${char.id}', '${normalizedDir}', '${title.replace(/'/g, "\\'")}')">
+                  ${syncLabel}
                 </button>
                 ${isSynced ? `<button class="btn-danger" onclick="deleteCharacter('${normalizedDir}')">Elimina</button>` : ''}
               </div>
@@ -808,35 +1116,43 @@
 
         const tracks = contentGroup.chapters;
 
-        // Use SSE for sync progress
-        const tracksParam = encodeURIComponent(JSON.stringify(tracks));
-        const eventSource = new EventSource(`/api/sync/stream?characterDir=${characterDir}&tracks=${tracksParam}`);
+        // Use fetch with streaming POST for sync progress
+        const response = await fetch('/api/sync/stream', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ characterDir, tracks })
+        });
 
-        eventSource.onmessage = async (event) => {
-          const data = JSON.parse(event.data);
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
 
-          // Update progress UI
-          updateProgress(data.step, data.message, data.detail, data.progress, data.total);
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
 
-          if (data.step === 'done') {
-            eventSource.close();
-            await checkFabaStatus();
-            await loadContent();
-            setTimeout(hideProgress, 1500);
-          } else if (data.step === 'error' && data.message !== 'Errore traccia') {
-            eventSource.close();
-            setTimeout(() => {
-              hideProgress();
-              alert(data.message + ': ' + data.detail);
-            }, 1000);
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop();
+
+          for (const line of lines) {
+            if (!line.startsWith('data: ')) continue;
+            const data = JSON.parse(line.slice(6));
+
+            updateProgress(data.step, data.message, data.detail, data.progress, data.total);
+
+            if (data.step === 'done') {
+              await checkFabaStatus();
+              await loadContent();
+              setTimeout(hideProgress, 1500);
+            } else if (data.step === 'error' && data.message !== 'Errore traccia') {
+              setTimeout(() => {
+                hideProgress();
+                alert(data.message + ': ' + data.detail);
+              }, 1000);
+            }
           }
-        };
-
-        eventSource.onerror = (e) => {
-          eventSource.close();
-          hideProgress();
-          alert('Errore di connessione durante la sincronizzazione');
-        };
+        }
 
       } catch (e) {
         hideProgress();
@@ -941,6 +1257,133 @@
     function hideProgress() {
       document.getElementById('progress-overlay').classList.add('hidden');
       document.getElementById('progress-spinner').classList.remove('hidden');
+    }
+
+    // Audio player
+    function togglePlay(folder) {
+      const tracks = audioMap[folder];
+      if (!tracks || tracks.length === 0) return;
+
+      // If already playing this folder, pause/resume
+      if (currentPlayer && currentPlayer.folder === folder) {
+        if (currentPlayer.audio.paused) {
+          currentPlayer.audio.play();
+          updatePlayButton(folder, true);
+        } else {
+          currentPlayer.audio.pause();
+          updatePlayButton(folder, false);
+        }
+        return;
+      }
+
+      // Stop any current playback
+      stopPlayer();
+
+      // Start new playback
+      playTrack(folder, 0);
+    }
+
+    function playTrack(folder, index) {
+      const tracks = audioMap[folder];
+      if (!tracks || index < 0 || index >= tracks.length) return;
+
+      stopPlayer();
+
+      const track = tracks[index];
+      const url = track.audioUrlMP3 || track.audioUrl;
+      if (!url) return;
+
+      const audio = new Audio(url);
+      currentPlayer = { audio, folder, trackIndex: index };
+
+      audio.addEventListener('ended', () => {
+        if (index + 1 < tracks.length) {
+          playTrack(folder, index + 1);
+        } else {
+          stopPlayer();
+        }
+      });
+
+      audio.play();
+      updatePlayButton(folder, true);
+      updateTrackLabel(folder, index);
+    }
+
+    function prevTrack(folder) {
+      if (currentPlayer && currentPlayer.folder === folder) {
+        playTrack(folder, Math.max(0, currentPlayer.trackIndex - 1));
+      } else {
+        playTrack(folder, 0);
+      }
+    }
+
+    function nextTrack(folder) {
+      const tracks = audioMap[folder];
+      if (!tracks) return;
+      if (currentPlayer && currentPlayer.folder === folder) {
+        const next = currentPlayer.trackIndex + 1;
+        if (next < tracks.length) {
+          playTrack(folder, next);
+        }
+      } else {
+        playTrack(folder, 0);
+      }
+    }
+
+    function stopPlayer() {
+      if (currentPlayer) {
+        currentPlayer.audio.pause();
+        currentPlayer.audio.src = '';
+        updatePlayButton(currentPlayer.folder, false);
+        currentPlayer = null;
+      }
+    }
+
+    function updatePlayButton(folder, playing) {
+      const btn = document.querySelector(`#player-${folder} .btn-play`);
+      if (!btn) return;
+      btn.innerHTML = playing ? '&#9646;&#9646;' : '&#9654;';
+      btn.classList.toggle('playing', playing);
+    }
+
+    function updateTrackLabel(folder, index) {
+      const label = document.getElementById(`player-track-${folder}`);
+      if (!label) return;
+      const tracks = audioMap[folder];
+      const track = tracks[index];
+      const name = track.title || `Traccia ${index + 1}`;
+      label.textContent = `${name} (${index + 1}/${tracks.length})`;
+    }
+
+    // Render faba folders with character names
+    function renderFabaFolders() {
+      const foldersDiv = document.getElementById('faba-folders');
+      if (!foldersDiv) return;
+
+      if (fabaContents.length === 0) {
+        foldersDiv.innerHTML = '<p style="color: var(--text-muted); font-size: 0.85rem;">Nessun contenuto sul dispositivo</p>';
+        return;
+      }
+
+      const sortedContents = [...fabaContents].sort((a, b) => {
+        const aKnown = characterMap[a.folder] ? 1 : 0;
+        const bKnown = characterMap[b.folder] ? 1 : 0;
+        return bKnown - aKnown;
+      });
+
+      foldersDiv.innerHTML = sortedContents.map(f => {
+        const char = characterMap[f.folder];
+        const name = char ? char.title : f.folder;
+        const img = char && char.image ? `<img src="${char.image}" class="faba-folder-img">` : '';
+        return `
+          <div class="faba-folder">
+            ${img}
+            <span class="faba-folder-name">${name}</span>
+            <span class="track-count">${f.trackCount} tracce</span>
+            <button class="faba-folder-delete" onclick="deleteCharacter('${f.folder}')" title="Elimina dal dispositivo">&times;</button>
+          </div>
+        `;
+      }).join('');
     }
 
     // QR Scanner

@@ -11,6 +11,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 const app = express();
+app.use((req, res, next) => {
+  res.header('Access-Control-Allow-Origin', '*');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
+  res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
 app.use(express.json());
 app.use(express.static(join(__dirname, 'public')));
 
@@ -141,6 +148,9 @@ app.get('/api/faba/status', (req, res) => {
         .filter(f => f.startsWith('K') && !f.startsWith('.'))
         .map(folder => {
           const folderPath = join(FABA_MOUNT, folder);
+          if (!existsSync(folderPath) || !statSync(folderPath).isDirectory()) {
+            return { folder, trackCount: 0 };
+          }
           const files = readdirSync(folderPath).filter(f => f.endsWith('.MKI'));
           return { folder, trackCount: files.length };
         })
@@ -244,9 +254,8 @@ app.post('/api/content/register', async (req, res) => {
 });
 
 // Sync a character to Faba (with SSE progress)
-app.get('/api/sync/stream', async (req, res) => {
-  const { characterDir, tracks: tracksJson } = req.query;
-  const tracks = JSON.parse(tracksJson);
+app.post('/api/sync/stream', async (req, res) => {
+  const { characterDir, tracks } = req.body;
 
   // Setup SSE
   res.setHeader('Content-Type', 'text/event-stream');
