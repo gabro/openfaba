@@ -2,6 +2,9 @@
 
 Un'alternativa open source all'app ufficiale myFaba Desktop per gestire il tuo dispositivo FABA.
 
+<img width="1710" height="989" alt="image" src="https://github.com/user-attachments/assets/68ba7710-83b9-42cf-946e-8b7578b3cf45" />
+
+
 ## Caratteristiche
 
 - **Sincronizzazione contenuti**: Scarica e sincronizza i contenuti acquistati sul tuo FABA
