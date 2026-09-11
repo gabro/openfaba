@@ -105,6 +105,36 @@ async function fabaApiCall(endpoint, method = 'GET', body = null) {
   return response.json();
 }
 
+// Like fabaApiCall but returns { ok, status, data } instead of throwing on
+// non-2xx responses. Useful when probing endpoints whose exact path is unknown.
+async function fabaApiTry(endpoint, method = 'GET', body = null) {
+  if (!currentTokens) {
+    throw new Error('Not authenticated');
+  }
+
+  const options = {
+    method,
+    headers: {
+      'Authorization': `Bearer ${currentTokens.idToken}`,
+      'Content-Type': 'application/json'
+    }
+  };
+
+  if (body) {
+    options.body = JSON.stringify(body);
+  }
+
+  const response = await fetch(`${API_BASE}${endpoint}`, options);
+  let data = null;
+  try {
+    data = await response.json();
+  } catch (e) {
+    data = null;
+  }
+
+  return { ok: response.ok, status: response.status, data };
+}
+
 // Download file with progress
 function downloadFile(url, destPath) {
   return new Promise((resolve, reject) => {
@@ -211,6 +241,30 @@ app.get('/api/content/characters', async (req, res) => {
   try {
     const data = await fabaApiCall('/user/characters');
     res.json(data);
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// Get the full catalog of characters available on the server (not just owned).
+// The myFaba API exposes the whole catalog at GET /characters (~350 entries),
+// as opposed to /user/characters which only returns the ones the user owns.
+app.get('/api/content/all-characters', async (req, res) => {
+  try {
+    if (!currentTokens) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+
+    const { ok, status, data } = await fabaApiTry('/characters');
+    const list = Array.isArray(data) ? data : data?.data;
+
+    if (!ok || !Array.isArray(list)) {
+      return res.status(502).json({
+        error: `Impossibile recuperare il catalogo (status ${status})`
+      });
+    }
+
+    res.json({ count: list.length, data: list });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }

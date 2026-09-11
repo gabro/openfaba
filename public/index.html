@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="it">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,9 @@
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       --bg-warm: #FFF8F0;
@@ -29,17 +32,21 @@
       --text-muted: #B8A58E;
       --border: #F0E4D4;
       --border-strong: #E0D0BC;
-      --shadow-sm: 0 1px 3px rgba(45,27,20,0.06);
-      --shadow-md: 0 4px 16px rgba(45,27,20,0.08);
-      --shadow-lg: 0 8px 32px rgba(45,27,20,0.1);
-      --shadow-card: 0 2px 8px rgba(45,27,20,0.04), 0 8px 24px rgba(45,27,20,0.06);
+      --shadow-sm: 0 1px 3px rgba(45, 27, 20, 0.06);
+      --shadow-md: 0 4px 16px rgba(45, 27, 20, 0.08);
+      --shadow-lg: 0 8px 32px rgba(45, 27, 20, 0.1);
+      --shadow-card: 0 2px 8px rgba(45, 27, 20, 0.04), 0 8px 24px rgba(45, 27, 20, 0.06);
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-lg: 20px;
       --radius-xl: 28px;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
     body {
       font-family: 'Nunito', sans-serif;
@@ -54,9 +61,9 @@
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(ellipse 80% 50% at 20% 0%, rgba(78,205,196,0.08) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 40% at 80% 10%, rgba(255,107,107,0.06) 0%, transparent 50%),
-        radial-gradient(ellipse 50% 60% at 50% 100%, rgba(255,230,109,0.08) 0%, transparent 50%);
+        radial-gradient(ellipse 80% 50% at 20% 0%, rgba(78, 205, 196, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 10%, rgba(255, 107, 107, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse 50% 60% at 50% 100%, rgba(255, 230, 109, 0.08) 0%, transparent 50%);
       pointer-events: none;
       z-index: 0;
     }
@@ -188,18 +195,23 @@
       letter-spacing: 0.01em;
     }
 
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
     .btn-primary {
       background: var(--coral);
       color: white;
       border-radius: 100px;
       padding: 11px 28px;
-      box-shadow: 0 2px 8px rgba(255,107,107,0.3);
+      box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
     }
 
     .btn-primary:hover {
       background: #FF5252;
       transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(255,107,107,0.35);
+      box-shadow: 0 4px 14px rgba(255, 107, 107, 0.35);
     }
 
     .btn-secondary {
@@ -283,7 +295,7 @@
       margin-bottom: 14px;
       font-size: 0.85rem;
       font-weight: 600;
-      border: 1.5px solid rgba(255,107,107,0.2);
+      border: 1.5px solid rgba(255, 107, 107, 0.2);
     }
 
     /* ── Content Grid ── */
@@ -388,23 +400,30 @@
       padding: 0;
       flex-shrink: 0;
       transition: all 0.15s;
-      box-shadow: 0 2px 6px rgba(255,107,107,0.3);
+      box-shadow: 0 2px 6px rgba(255, 107, 107, 0.3);
     }
 
     .btn-play:hover {
       transform: scale(1.1);
-      box-shadow: 0 3px 10px rgba(255,107,107,0.4);
+      box-shadow: 0 3px 10px rgba(255, 107, 107, 0.4);
     }
 
     .btn-play.playing {
       background: var(--teal);
-      box-shadow: 0 2px 6px rgba(78,205,196,0.4);
+      box-shadow: 0 2px 6px rgba(78, 205, 196, 0.4);
       animation: pulse-play 2s ease-in-out infinite;
     }
 
     @keyframes pulse-play {
-      0%, 100% { box-shadow: 0 2px 6px rgba(78,205,196,0.4); }
-      50% { box-shadow: 0 2px 14px rgba(78,205,196,0.6); }
+
+      0%,
+      100% {
+        box-shadow: 0 2px 6px rgba(78, 205, 196, 0.4);
+      }
+
+      50% {
+        box-shadow: 0 2px 14px rgba(78, 205, 196, 0.6);
+      }
     }
 
     .player-track-name {
@@ -521,7 +540,7 @@
     .progress-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(45,27,20,0.35);
+      background: rgba(45, 27, 20, 0.35);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       display: flex;
@@ -589,11 +608,30 @@
       letter-spacing: 0.02em;
     }
 
-    .progress-status.download { background: var(--sky-soft); color: var(--sky); }
-    .progress-status.write { background: var(--sunshine-soft); color: #C9960A; }
-    .progress-status.complete { background: var(--teal-soft); color: #2AA69E; }
-    .progress-status.error { background: var(--coral-soft); color: var(--coral); }
-    .progress-status.prepare { background: var(--lavender-soft); color: var(--lavender); }
+    .progress-status.download {
+      background: var(--sky-soft);
+      color: var(--sky);
+    }
+
+    .progress-status.write {
+      background: var(--sunshine-soft);
+      color: #C9960A;
+    }
+
+    .progress-status.complete {
+      background: var(--teal-soft);
+      color: #2AA69E;
+    }
+
+    .progress-status.error {
+      background: var(--coral-soft);
+      color: var(--coral);
+    }
+
+    .progress-status.prepare {
+      background: var(--lavender-soft);
+      color: var(--lavender);
+    }
 
     .spinner {
       width: 36px;
@@ -605,13 +643,17 @@
       margin: 0 auto 14px;
     }
 
-    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
 
     /* ── QR Modal ── */
     .qr-modal {
       position: fixed;
       inset: 0;
-      background: rgba(45,27,20,0.4);
+      background: rgba(45, 27, 20, 0.4);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       display: flex;
@@ -667,10 +709,19 @@
       border-color: var(--border-strong);
     }
 
-    #qr-reader { width: 100%; border-radius: var(--radius-md); overflow: hidden; }
-    #qr-reader video { border-radius: var(--radius-md); }
+    #qr-reader {
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
 
-    .manual-input { margin-top: 14px; }
+    #qr-reader video {
+      border-radius: var(--radius-md);
+    }
+
+    .manual-input {
+      margin-top: 14px;
+    }
 
     .manual-input input {
       width: 100%;
@@ -688,7 +739,9 @@
       margin-top: 18px;
     }
 
-    .qr-actions button { flex: 1; }
+    .qr-actions button {
+      flex: 1;
+    }
 
     .qr-result {
       padding: 14px;
@@ -699,8 +752,15 @@
       font-size: 0.85rem;
     }
 
-    .qr-result.success { background: var(--teal-soft); color: #2AA69E; }
-    .qr-result.error { background: var(--coral-soft); color: var(--coral); }
+    .qr-result.success {
+      background: var(--teal-soft);
+      color: #2AA69E;
+    }
+
+    .qr-result.error {
+      background: var(--coral-soft);
+      color: var(--coral);
+    }
 
     .add-content-btn {
       display: flex;
@@ -727,38 +787,134 @@
       background: var(--teal-soft);
     }
 
+    /* ── Catalog ── */
+    .catalog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .catalog-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .catalog-search {
+      flex: 1;
+      margin: 0;
+    }
+
+    .catalog-max-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .catalog-max {
+      width: 90px;
+      margin: 0;
+    }
+
+    .catalog-count {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
     /* ── Utilities ── */
-    .hidden { display: none !important; }
+    .hidden {
+      display: none !important;
+    }
 
     /* ── Animations ── */
     .card {
       animation: fadeUp 0.4s ease-out both;
     }
 
-    .card:nth-child(1) { animation-delay: 0.05s; }
-    .card:nth-child(2) { animation-delay: 0.1s; }
-    .card:nth-child(3) { animation-delay: 0.15s; }
+    .card:nth-child(1) {
+      animation-delay: 0.05s;
+    }
+
+    .card:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    .card:nth-child(3) {
+      animation-delay: 0.15s;
+    }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* ── Responsive ── */
     @media (max-width: 500px) {
-      .container { padding: 12px 14px 32px; }
-      header h1 { font-size: 1.8rem; }
-      .status-bar { gap: 6px; }
-      .status-item { padding: 5px 10px; font-size: 0.72rem; }
-      .card { padding: 18px; }
-      .content-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .content-item { padding: 12px; }
-      .content-item img { width: 56px; height: 56px; }
-      .progress-card { min-width: 0; width: 90%; padding: 24px; }
-      .logout-btn { top: 30px; padding: 5px 10px; font-size: 0.72rem; }
+      .container {
+        padding: 12px 14px 32px;
+      }
+
+      header h1 {
+        font-size: 1.8rem;
+      }
+
+      .status-bar {
+        gap: 6px;
+      }
+
+      .status-item {
+        padding: 5px 10px;
+        font-size: 0.72rem;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .content-item {
+        padding: 12px;
+      }
+
+      .content-item img {
+        width: 56px;
+        height: 56px;
+      }
+
+      .progress-card {
+        min-width: 0;
+        width: 90%;
+        padding: 24px;
+      }
+
+      .logout-btn {
+        top: 30px;
+        padding: 5px 10px;
+        font-size: 0.72rem;
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="container">
     <div class="header-wrapper">
@@ -797,20 +953,46 @@
       <div class="content-grid" id="content-grid">
         <p>Caricamento...</p>
       </div>
+
       <button class="add-content-btn" onclick="openQrScanner()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
-          <rect x="3" y="14" width="7" height="7"/><path d="M14 14h7v7"/>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+          <path d="M14 14h7v7" />
         </svg>
         Aggiungi nuovo contenuto
       </button>
+    </div>
+
+    <!-- Full Catalog Card -->
+    <div class="card hidden" id="catalog-card">
+      <div class="catalog-header">
+        <h2>Catalogo completo</h2>
+        <button class="btn-secondary" id="catalog-load-btn" onclick="loadCatalog()"
+          style="padding: 6px 14px; font-size: 0.8rem;">Carica catalogo</button>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px;">Tutti i personaggi disponibili sul
+        server myFaba. Puoi inviarli al dispositivo FABA.</p>
+      <div id="catalog-controls" class="catalog-controls hidden">
+        <input type="text" id="catalog-search" class="catalog-search" placeholder="Cerca per titolo o codice..."
+          oninput="renderCatalog()">
+        <label class="catalog-max-label">
+          Max
+          <input type="number" id="catalog-max" class="catalog-max" min="1" value="100" oninput="renderCatalog()">
+        </label>
+      </div>
+      <div id="catalog-error" class="error-msg hidden"></div>
+      <div class="content-grid" id="catalog-grid"></div>
     </div>
 
     <!-- QR Scanner Modal -->
     <div class="qr-modal hidden" id="qr-modal">
       <div class="qr-modal-content">
         <h2>Aggiungi contenuto</h2>
-        <p style="color: var(--text-muted); margin-bottom: 14px; font-size: 0.85rem; font-weight: 500;">Scansiona il QR code sulla figurina o inserisci il codice manualmente.</p>
+        <p style="color: var(--text-muted); margin-bottom: 14px; font-size: 0.85rem; font-weight: 500;">Scansiona il QR
+          code sulla figurina o inserisci il codice manualmente.</p>
 
         <div class="qr-tabs">
           <button class="qr-tab active" id="tab-camera" onclick="switchQrTab('camera')">Fotocamera</button>
@@ -840,14 +1022,17 @@
     <div class="card" id="faba-card">
       <h2>FABA Device</h2>
       <div id="faba-disconnected">
-        <p style="color: var(--text-muted); font-size: 0.88rem;">Collega il tuo FABA via USB per iniziare la sincronizzazione.</p>
+        <p style="color: var(--text-muted); font-size: 0.88rem;">Collega il tuo FABA via USB per iniziare la
+          sincronizzazione.</p>
       </div>
       <div id="faba-connected" class="hidden">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
           <p style="font-weight: 600; color: var(--teal); font-size: 0.88rem;">FABA collegato e pronto!</p>
           <div style="display: flex; gap: 6px;">
-            <button class="btn-secondary" onclick="checkFabaStatus()" style="padding: 5px 12px; font-size: 0.75rem;">Aggiorna</button>
-            <button class="btn-danger" onclick="ejectFaba()" style="padding: 5px 12px; font-size: 0.75rem;">Espelli</button>
+            <button class="btn-secondary" onclick="checkFabaStatus()"
+              style="padding: 5px 12px; font-size: 0.75rem;">Aggiorna</button>
+            <button class="btn-danger" onclick="ejectFaba()"
+              style="padding: 5px 12px; font-size: 0.75rem;">Espelli</button>
           </div>
         </div>
         <div class="faba-contents">
@@ -878,6 +1063,16 @@
     let characterMap = {}; // folder -> { title, image }
     let audioMap = {}; // folder -> [{ audioUrl, title, ... }]
     let currentPlayer = null; // { audio, folder, trackIndex }
+    let catalogData = []; // full catalog of characters from the server
+
+    // Inline SVG placeholder (data URI) used when a character has no image.
+    // Avoids depending on external services like via.placeholder.com.
+    const PLACEHOLDER_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">' +
+      '<rect width="80" height="80" rx="16" fill="#FEF3E2"/>' +
+      '<path d="M40 22a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 24c11 0 20 6 20 13v3H20v-3c0-7 9-13 20-13z" fill="#E8D5BE"/>' +
+      '</svg>'
+    );
 
     // Check Faba status on load
     async function checkFabaStatus() {
@@ -923,6 +1118,7 @@
           text.textContent = 'Connesso';
           document.getElementById('login-card').classList.add('hidden');
           document.getElementById('content-card').classList.remove('hidden');
+          document.getElementById('catalog-card').classList.remove('hidden');
           document.getElementById('logout-btn').classList.remove('hidden');
           loadContent();
         } else {
@@ -930,6 +1126,7 @@
           text.textContent = 'Non connesso';
           document.getElementById('login-card').classList.remove('hidden');
           document.getElementById('content-card').classList.add('hidden');
+          document.getElementById('catalog-card').classList.add('hidden');
           document.getElementById('logout-btn').classList.add('hidden');
         }
       } catch (e) {
@@ -1058,7 +1255,7 @@
 
           return `
             <div class="content-item">
-              <img src="${char.daCharacterImage || char.characterImage || 'https://via.placeholder.com/80'}" alt="${title}">
+              <img src="${char.daCharacterImage || char.characterImage || PLACEHOLDER_IMG}" alt="${title}" onerror="this.onerror=null;this.src=PLACEHOLDER_IMG">
               <h3>${title}</h3>
               <div class="meta">
                 ${normalizedDir}${trackCount ? ` &middot; ${trackCount} tracce` : ''}
@@ -1114,50 +1311,178 @@
           return;
         }
 
-        const tracks = contentGroup.chapters;
-
-        // Use fetch with streaming POST for sync progress
-        const response = await fetch('/api/sync/stream', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ characterDir, tracks })
-        });
-
-        const reader = response.body.getReader();
-        const decoder = new TextDecoder();
-        let buffer = '';
-
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-
-          buffer += decoder.decode(value, { stream: true });
-          const lines = buffer.split('\n');
-          buffer = lines.pop();
-
-          for (const line of lines) {
-            if (!line.startsWith('data: ')) continue;
-            const data = JSON.parse(line.slice(6));
-
-            updateProgress(data.step, data.message, data.detail, data.progress, data.total);
-
-            if (data.step === 'done') {
-              await checkFabaStatus();
-              await loadContent();
-              setTimeout(hideProgress, 1500);
-            } else if (data.step === 'error' && data.message !== 'Errore traccia') {
-              setTimeout(() => {
-                hideProgress();
-                alert(data.message + ': ' + data.detail);
-              }, 1000);
-            }
-          }
-        }
+        await streamSyncTracks(characterDir, contentGroup.chapters);
 
       } catch (e) {
         hideProgress();
         alert('Errore: ' + e.message);
       }
+    }
+
+    // Stream a sync to the FABA device via SSE, driving the progress overlay.
+    // Reused by both the owned-content grid and the catalog.
+    async function streamSyncTracks(characterDir, tracks) {
+      const response = await fetch('/api/sync/stream', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ characterDir, tracks })
+      });
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop();
+
+        for (const line of lines) {
+          if (!line.startsWith('data: ')) continue;
+          const data = JSON.parse(line.slice(6));
+
+          updateProgress(data.step, data.message, data.detail, data.progress, data.total);
+
+          if (data.step === 'done') {
+            await checkFabaStatus();
+            await loadContent();
+            setTimeout(hideProgress, 1500);
+          } else if (data.step === 'error' && data.message !== 'Errore traccia') {
+            setTimeout(() => {
+              hideProgress();
+              alert(data.message + ': ' + data.detail);
+            }, 1000);
+          }
+        }
+      }
+    }
+
+    // Send/update a catalog character to the FABA device.
+    // Audio (with download URLs) is only available for content the user owns,
+    // so this works for catalog items whose tracks are present in audioMap.
+    async function syncCharacterFromCatalog(characterDir, characterName) {
+      if (!fabaConnected) {
+        alert('Collega il FABA prima di inviare al dispositivo!');
+        return;
+      }
+
+      const dir = normalizeCharDir(characterDir);
+      const tracks = audioMap[dir];
+
+      if (!tracks || tracks.length === 0) {
+        alert(`Le tracce di "${characterName}" (${dir}) non sono disponibili sul tuo account.\n\nDevi prima aggiungere questo contenuto (es: tramite QR/codice) per poterlo inviare al dispositivo.`);
+        return;
+      }
+
+      showProgress('prepare', `Invio "${characterName}"`, 'Preparazione...', `Cartella: ${dir}`);
+
+      try {
+        await streamSyncTracks(dir, tracks);
+      } catch (e) {
+        hideProgress();
+        alert('Errore: ' + e.message);
+      }
+    }
+
+    // Load the full catalog of characters from the server
+    async function loadCatalog() {
+      const btn = document.getElementById('catalog-load-btn');
+      const grid = document.getElementById('catalog-grid');
+      const errorDiv = document.getElementById('catalog-error');
+
+      errorDiv.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Caricamento...';
+      grid.innerHTML = '<p>Caricamento catalogo...</p>';
+
+      try {
+        const res = await fetch('/api/content/all-characters');
+        const data = await res.json();
+
+        if (!res.ok || !data.data) {
+          throw new Error(data.error || 'Impossibile caricare il catalogo');
+        }
+
+        catalogData = data.data;
+        document.getElementById('catalog-controls').classList.remove('hidden');
+        btn.textContent = 'Ricarica catalogo';
+        renderCatalog();
+      } catch (e) {
+        grid.innerHTML = '';
+        errorDiv.textContent = 'Errore nel caricamento del catalogo: ' + e.message;
+        errorDiv.classList.remove('hidden');
+        btn.textContent = 'Carica catalogo';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // Render the catalog grid, applying the current search filter
+    function renderCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      const query = document.getElementById('catalog-search').value.trim().toLowerCase();
+
+      let items = catalogData;
+      if (query) {
+        items = catalogData.filter(c => {
+          const title = (c.title || '').toLowerCase();
+          const dir = normalizeCharDir(c.characterDir || '').toLowerCase();
+          return title.includes(query) || dir.includes(query);
+        });
+      }
+
+      if (items.length === 0) {
+        grid.innerHTML = '<p>Nessun personaggio trovato.</p>';
+        return;
+      }
+
+      // Cap rendering for performance; the search narrows things down.
+      // The cap is user-configurable via the "Max" text box.
+      const maxInput = parseInt(document.getElementById('catalog-max').value, 10);
+      const MAX = Number.isFinite(maxInput) && maxInput > 0 ? maxInput : 100;
+      const shown = items.slice(0, MAX);
+
+      grid.innerHTML = `
+        <div class="catalog-count" style="grid-column: 1 / -1;">${items.length} personaggi${items.length > MAX ? ` (mostrati i primi ${MAX}, usa la ricerca)` : ''}</div>
+      ` + shown.map(c => {
+        const dir = normalizeCharDir(c.characterDir || '');
+        const title = c.title || 'Senza titolo';
+        // The /characters catalog does not return image URLs. Reuse the real
+        // image from owned content when available, otherwise show a placeholder.
+        const ownedImg = (dir && characterMap[dir] && characterMap[dir].image) || '';
+        const img = c.daCharacterImage || c.characterImage || c.gridImage || c.heroImage || c.siteImage || ownedImg || PLACEHOLDER_IMG;
+        const safeTitle = title.replace(/'/g, "\\'");
+
+        // Audio (download URLs) is only available for owned content.
+        const owned = !!(dir && audioMap[dir] && audioMap[dir].length > 0);
+        const fabaEntry = dir ? fabaContents.find(f => f.folder === dir) : null;
+        const onDevice = !!fabaEntry;
+
+        let deviceBtn = '';
+        if (dir) {
+          if (!owned) {
+            deviceBtn = `<button class="btn-sync" disabled title="Contenuto non presente nel tuo account" onclick="syncCharacterFromCatalog('${dir}', '${safeTitle}')">Non disponibile</button>`;
+          } else {
+            const label = onDevice ? 'Aggiorna' : 'Invia al dispositivo';
+            deviceBtn = `<button class="btn-sync" onclick="syncCharacterFromCatalog('${dir}', '${safeTitle}')">${label}</button>`;
+          }
+        }
+
+        return `
+          <div class="content-item">
+            <img src="${img}" alt="${title}" onerror="this.onerror=null;this.src=PLACEHOLDER_IMG">
+            <h3>${title}</h3>
+            <div class="meta">${dir || '&mdash;'}</div>
+            ${onDevice ? '<div class="synced-badge">Sul dispositivo</div>' : ''}
+            <div class="actions">
+              ${deviceBtn}
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     // Delete character from device
@@ -1424,7 +1749,7 @@
         { facingMode: "environment" },
         { fps: 10, qrbox: { width: 250, height: 250 } },
         onQrCodeSuccess,
-        () => {} // ignore errors
+        () => { } // ignore errors
       ).catch(err => {
         console.error("Camera error:", err);
         showQrResult(false, "Impossibile accedere alla fotocamera. Usa l'inserimento manuale.");
@@ -1434,7 +1759,7 @@
 
     function stopQrScanner() {
       if (html5QrCode) {
-        html5QrCode.stop().catch(() => {});
+        html5QrCode.stop().catch(() => { });
         html5QrCode = null;
       }
     }
@@ -1497,4 +1822,5 @@
     setInterval(checkFabaStatus, 5000);
   </script>
 </body>
+
 </html>
