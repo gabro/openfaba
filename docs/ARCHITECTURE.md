@@ -212,11 +212,23 @@ D:\                    (Windows)
 
 ### File .MKI
 
-I file `.MKI` sono audio in formato proprietario, probabilmente:
-- Codificati per un chip audio specifico del dispositivo
-- Non decodificabili senza conoscere l'algoritmo
+I file `.MKI` sono MP3 offuscati con una trasformazione di byte dipendente dalla posizione:
 
-Il server myFaba fornisce sia i file `.MKI` (per il device) che `.mp3` (per preview nell'app).
+```
+chiave  = [0x30, 0x05, 0x19, 0x20]   indicizzata con (posizione % 4)
+decodifica: mp3[i] = ROR3(mki[i] XOR chiave[i % 4])
+codifica:  mki[i] = ROL3(mp3[i]) XOR chiave[i % 4]
+```
+
+dove ROR3/ROL3 ruota un byte di 3 bit. Lo schema è verificato byte a byte contro `wansors/myfaba-hacks` (`MKIDecipher.java`) e riprodotto da `MarcelloCuoghi/FabaForge` e `leouzz/fava`. L'endpoint `GET /api/audio/track` usa questa trasformazione per servire le tracce come MP3 riproducibili.
+
+Il server myFaba fornisce anche `.mp3` diretti (URL pre-firmati S3) per preview nell'app.
+
+#### GET /api/audio/track
+
+Serve una traccia come MP3 riproducibile. Legge `CP<index>.MKI` dalla cartella `folder` sul dispositivo montato e la decodifica; se il file non c'è, scarica e decodifica l'URL firmato passato in `mki`.
+
+Parametri: `folder` (es. `K0128`, solo lettere K e cifre), `index` (basato su 1), `mki` (opzionale, URL firmato di fallback).
 
 ### Naming Convention
 

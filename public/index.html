@@ -1290,8 +1290,8 @@
       stopPlayer();
 
       const track = tracks[index];
-      const url = track.audioUrlMP3 || track.audioUrl;
-      if (!url) return;
+      // Play through the server, which decodes the device's .MKI (or the remote one) to MP3
+      const url = `/api/audio/track?folder=${encodeURIComponent(folder)}&index=${index + 1}&mki=${encodeURIComponent(track.audioUrl || '')}`;
 
       const audio = new Audio(url);
       currentPlayer = { audio, folder, trackIndex: index };
