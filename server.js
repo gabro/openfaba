@@ -119,7 +119,6 @@ function downloadFile(url, destPath) {
       });
 
       response.pipe(file);
-
       file.on('finish', () => {
         file.close();
         resolve({ size: downloadedSize });
@@ -151,7 +150,7 @@ app.get('/api/faba/status', (req, res) => {
           if (!existsSync(folderPath) || !statSync(folderPath).isDirectory()) {
             return { folder, trackCount: 0 };
           }
-          const files = readdirSync(folderPath).filter(f => f.endsWith('.MKI'));
+          const files = readdirSync(folderPath).filter(f => f.toLowerCase().endsWith('.mki'));
           return { folder, trackCount: files.length };
         })
         .filter(f => f.trackCount > 0);
@@ -286,7 +285,7 @@ app.post('/api/sync/stream', async (req, res) => {
     // Clear existing files
     try {
       const existing = readdirSync(targetDir);
-      const mkiFiles = existing.filter(f => f.endsWith('.MKI'));
+      const mkiFiles = existing.filter(f => f.toLowerCase().endsWith('.mki'));
       if (mkiFiles.length > 0) {
         sendProgress('prepare', 'Pulizia cartella', `Rimozione ${mkiFiles.length} file esistenti`, 0, totalTracks);
         for (const file of mkiFiles) {
@@ -362,7 +361,7 @@ app.post('/api/sync/character', async (req, res) => {
   try {
     const existing = readdirSync(targetDir);
     for (const file of existing) {
-      if (file.endsWith('.MKI')) {
+      if (file.toLowerCase().endsWith('.mki')) {
         unlinkSync(join(targetDir, file));
       }
     }
