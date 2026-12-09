@@ -486,6 +486,40 @@
       font-size: 0.82rem;
     }
 
+    /* Applied to the track-count pill on rows whose folder resolved to a product name */
+    .faba-folder-origin {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .faba-folder-origin::after {
+      content: attr(data-folder);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.7rem;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.15s, visibility 0.15s;
+      box-shadow: var(--shadow-sm);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .faba-folder-origin:hover::after,
+    .faba-folder-origin.pinned::after {
+      opacity: 1;
+      visibility: visible;
+    }
+
     .faba-folder .track-count {
       background: var(--lavender-soft);
       color: var(--lavender);
@@ -1375,15 +1409,23 @@
         const char = characterMap[f.folder];
         const name = char ? char.title : f.folder;
         const img = char && char.image ? `<img src="${char.image}" class="faba-folder-img">` : '';
+        const trackPill = char
+          ? `<span class="track-count faba-folder-origin" data-folder="${f.folder}" onclick="toggleFolderOrigin(event)" title="Cartella originale">${f.trackCount} tracce</span>`
+          : `<span class="track-count">${f.trackCount} tracce</span>`;
         return `
           <div class="faba-folder">
             ${img}
             <span class="faba-folder-name">${name}</span>
-            <span class="track-count">${f.trackCount} tracce</span>
+            ${trackPill}
             <button class="faba-folder-delete" onclick="deleteCharacter('${f.folder}')" title="Elimina dal dispositivo">&times;</button>
           </div>
         `;
       }).join('');
+    }
+
+    // Pin the folder-name tooltip on click (for touch devices)
+    function toggleFolderOrigin(event) {
+      event.currentTarget.classList.toggle('pinned');
     }
 
     // QR Scanner
