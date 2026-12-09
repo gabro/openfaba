@@ -28,7 +28,7 @@ const COGNITO_CONFIG = {
 };
 
 const API_BASE = 'https://cms.myfaba.com/api/v1';
-const FABA_MOUNT = '/Volumes/FABA-BOX/MKI01';
+const FABA_MOUNT = process.env.FABA_MOUNT || '/Volumes/FABA-BOX/MKI01';
 const CREDENTIALS_FILE = join(homedir(), '.faba-credentials.json');
 
 // Store tokens in memory
@@ -216,11 +216,58 @@ app.get('/api/content/characters', async (req, res) => {
   }
 });
 
+// MKI files are MP3s obfuscated with a position-dependent byte transform:
+// mp3[i] = ROR3(mki[i] ^ KEY[i % 4]) with KEY = 30 05 19 20.
+// Verified against wansors/myfaba-hacks (MKIDecipher.java), and reproduced by
+// MarcelloCuoghi/FabaForge and leouzz/fava.
+const MKI_KEY = [0x30, 0x05, 0x19, 0x20];
+
+function decodeMki(buf) {
+  const out = Buffer.alloc(buf.length);
+  for (let i = 0; i < buf.length; i++) {
+    const b = buf[i] ^ MKI_KEY[i & 3];
+    out[i] = ((b >> 3) | (b << 5)) & 0xFF;
+  }
+  return out;
+}
+
 // Get audio details for a character
 app.get('/api/content/audio/:characterId', async (req, res) => {
   try {
     const data = await fabaApiCall(`/user/audio?characterId=${req.params.characterId}`);
     res.json(data);
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// Stream a track as playable MP3. Reads the .MKI from the device when the
+// folder is synced, otherwise downloads the remote signed MKI URL and decodes it.
+app.get('/api/audio/track', async (req, res) => {
+  const { folder, mki } = req.query;
+  const index = parseInt(req.query.index, 10);
+
+  if (!/^K\d+$/i.test(folder || '') || !Number.isInteger(index) || index < 1) {
+    return res.status(400).json({ error: 'Invalid folder or index' });
+  }
+
+  const filename = `CP${String(index).padStart(2, '0')}.MKI`;
+  const devicePath = join(FABA_MOUNT, folder, filename);
+
+  try {
+    if (existsSync(devicePath)) {
+      res.set('Content-Type', 'audio/mpeg');
+      return res.send(decodeMki(readFileSync(devicePath)));
+    }
+
+    if (mki) {
+      const response = await fetch(mki);
+      if (!response.ok) throw new Error(`Download failed: ${response.status}`);
+      res.set('Content-Type', 'audio/mpeg');
+      return res.send(decodeMki(Buffer.from(await response.arrayBuffer())));
+    }
+
+    res.status(404).json({ error: 'Track not on device and no MKI URL given' });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }
