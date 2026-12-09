@@ -669,6 +669,7 @@
 
     #qr-reader { width: 100%; border-radius: var(--radius-md); overflow: hidden; }
     #qr-reader video { border-radius: var(--radius-md); }
+    #qr-reader.mirror-preview video { transform: scaleX(-1); }
 
     .manual-input { margin-top: 14px; }
 
@@ -1425,7 +1426,12 @@
         { fps: 10, qrbox: { width: 250, height: 250 } },
         onQrCodeSuccess,
         () => {} // ignore errors
-      ).catch(err => {
+      ).then(() => {
+        const trackSettings = html5QrCode.getRunningTrackSettings();
+        if (!trackSettings || trackSettings.facingMode !== "environment") {
+          document.getElementById("qr-reader").classList.add("mirror-preview");
+        }
+      }).catch(err => {
         console.error("Camera error:", err);
         showQrResult(false, "Impossibile accedere alla fotocamera. Usa l'inserimento manuale.");
         switchQrTab('manual');
