@@ -77,7 +77,9 @@ L'autenticazione avviene tramite AWS Cognito:
 
 ## Formato file FABA
 
-Il dispositivo FABA si monta come storage USB (`/Volumes/FABA-BOX` su macOS).
+Il dispositivo FABA si monta come storage USB (`/Volumes/FABA-BOX` su macOS, di solito `/run/media/<utente>/FABA-BOX` o `/media/<utente>/FABA-BOX` su Linux).
+
+Su Linux il dispositivo deve essere montato: l'app lo riconosce come volume FAT che contiene la cartella `MKI01`, qualunque sia il percorso. Il pulsante "Espelli" richiede `udisksctl` (pacchetto `udisks2`).
 
 Struttura:
 ```

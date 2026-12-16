@@ -6,6 +6,8 @@ import { existsSync, mkdirSync, createWriteStream, readdirSync, unlinkSync, stat
 import { readdir } from 'fs/promises';
 import https from 'https';
 import { homedir } from 'os';
+import { execFile } from 'child_process';
+import { findFaba, unmountCommand } from './device.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -28,7 +30,6 @@ const COGNITO_CONFIG = {
 };
 
 const API_BASE = 'https://cms.myfaba.com/api/v1';
-const FABA_MOUNT = '/Volumes/FABA-BOX/MKI01';
 const CREDENTIALS_FILE = join(homedir(), '.faba-credentials.json');
 
 // Store tokens in memory
@@ -139,15 +140,16 @@ function downloadFile(url, destPath) {
 
 // Check if Faba is connected
 app.get('/api/faba/status', (req, res) => {
-  const connected = existsSync(FABA_MOUNT);
+  const fabaDir = findFaba()?.contentDir ?? null;
+  const connected = fabaDir !== null;
   let contents = [];
 
   if (connected) {
     try {
-      contents = readdirSync(FABA_MOUNT)
+      contents = readdirSync(fabaDir)
         .filter(f => f.startsWith('K') && !f.startsWith('.'))
         .map(folder => {
-          const folderPath = join(FABA_MOUNT, folder);
+          const folderPath = join(fabaDir, folder);
           if (!existsSync(folderPath) || !statSync(folderPath).isDirectory()) {
             return { folder, trackCount: 0 };
           }
@@ -160,7 +162,7 @@ app.get('/api/faba/status', (req, res) => {
     }
   }
 
-  res.json({ connected, mountPoint: FABA_MOUNT, contents });
+  res.json({ connected, mountPoint: fabaDir, contents });
 });
 
 // Login
@@ -267,13 +269,14 @@ app.post('/api/sync/stream', async (req, res) => {
   };
 
   try {
-    if (!existsSync(FABA_MOUNT)) {
+    const fabaDir = findFaba()?.contentDir;
+    if (!fabaDir) {
       sendProgress('error', 'FABA non collegato', 'Collega il dispositivo e riprova');
       res.end();
       return;
     }
 
-    const targetDir = join(FABA_MOUNT, characterDir);
+    const targetDir = join(fabaDir, characterDir);
     const totalTracks = tracks.filter(t => t.audioUrl).length;
 
     // Step 1: Prepare folder
@@ -349,11 +352,12 @@ app.post('/api/sync/stream', async (req, res) => {
 app.post('/api/sync/character', async (req, res) => {
   const { characterId, characterDir, tracks } = req.body;
 
-  if (!existsSync(FABA_MOUNT)) {
+  const fabaDir = findFaba()?.contentDir;
+  if (!fabaDir) {
     return res.status(400).json({ error: 'Faba not connected' });
   }
 
-  const targetDir = join(FABA_MOUNT, characterDir);
+  const targetDir = join(fabaDir, characterDir);
 
   if (!existsSync(targetDir)) {
     mkdirSync(targetDir, { recursive: true });
@@ -392,7 +396,12 @@ app.post('/api/sync/character', async (req, res) => {
 // Delete content from Faba
 app.delete('/api/sync/character/:folder', (req, res) => {
   const { folder } = req.params;
-  const targetDir = join(FABA_MOUNT, folder);
+  const fabaDir = findFaba()?.contentDir;
+  if (!fabaDir) {
+    return res.status(400).json({ error: 'Faba not connected' });
+  }
+
+  const targetDir = join(fabaDir, folder);
 
   if (!existsSync(targetDir)) {
     return res.status(404).json({ error: 'Folder not found' });
@@ -409,11 +418,15 @@ app.delete('/api/sync/character/:folder', (req, res) => {
   }
 });
 
-// Eject Faba (Mac only)
+// Eject Faba
 app.post('/api/faba/eject', (req, res) => {
-  const { exec } = require('child_process');
+  const faba = findFaba();
+  if (!faba) {
+    return res.status(400).json({ error: 'Faba not connected' });
+  }
 
-  exec(`diskutil unmount "/Volumes/FABA-BOX"`, (error, stdout, stderr) => {
+  const [command, args] = unmountCommand(faba);
+  execFile(command, args, (error, stdout) => {
     if (error) {
       res.status(500).json({ error: error.message });
     } else {
