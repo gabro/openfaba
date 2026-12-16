@@ -198,6 +198,7 @@ Registra un nuovo contenuto tramite codice QR.
 
 ```
 /Volumes/FABA-BOX/     (macOS)
+/run/media/<utente>/FABA-BOX/  (Linux, percorso variabile)
 D:\                    (Windows)
 │
 └── MKI01/
